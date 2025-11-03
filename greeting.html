@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Smile Message</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: url('https://i.pinimg.com/736x/1d/c3/94/1dc394fe04d6c153218f84388bd2c665.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      padding: 2rem;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .message {
+      max-width: 800px;
+      text-align: left;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 1.5rem;
+      border-radius: 10px;
+    }
+    .header-text {
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .large-text {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .share-box {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    input, button {
+      padding: 0.5rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: 5px;
+    }
+    input {
+      width: 80%;
+      max-width: 300px;
+    }
+    button {
+      background-color: #ffffff;
+      color: #333;
+      cursor: pointer;
+      margin: 0.3rem;
+    }
+    #linkOutput {
+      margin-top: 1rem;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="message">
+    <div id="recipientHeader" class="header-text"></div>
+    <p>
+      I know you're going through a hard time right now. I know the weight feels heavy and the days seem longer than they should. But please remember this too shall pass. Pain is not permanent. Storms don’t last forever. You’ve made it through every difficult day so far and that’s proof of your strength. You are more resilient than you realize. Even when you feel like you’re breaking you’re still growing. Believe in yourself even when it feels like no one else does. You have something special inside you, a light that no setback can extinguish. Life isn’t about being perfect, it’s about showing up, trying again, and choosing hope over fear. Don’t let the past define you. What’s behind you is a chapter, not the whole story. The people who left? Let them go. Their absence doesn’t diminish your worth. You are not broken because someone walked away. You are whole even if healing takes time. Focus on what you can control, your effort, your mindset, your dreams. Work hard not to prove others wrong but to prove to yourself that you can rise. Celebrate small wins. Laugh loudly. Dance when no one’s watching. Enjoy your life, not just the big moments but the quiet ones too. You deserve joy even in the middle of uncertainty. Stop worrying about what could’ve been. Start building what can be. You are not alone even when it feels that way. There are people who care even if they’re silent. And most importantly you have yourself, your courage, your kindness, your fire. Keep going. Keep believing. Keep dreaming. The best days are still ahead. You’ve got this.
+    </p>
+  </div>
+
+  <div class="share-box">
+    <p class="large-text">If this lifted your heart even a little, pass it on to someone else. Your smile might just spark theirs.</p>
+    <form onsubmit="generateLink(event)">
+      <input type="text" id="newName" placeholder="Enter someone's name" required>
+      <br>
+      <button type="submit">Create Link to Share</button>
+    </form>
+    <div id="linkOutput"></div>
+    <div id="shareButtons" style="display:none;">
+      <p>Share this link:</p>
+      <a id="whatsappShare" target="_blank" rel="noopener noreferrer">
+        <button type="button">WhatsApp</button>
+      </a>
+      <a id="facebookShare" target="_blank" rel="noopener noreferrer">
+        <button type="button">Facebook</button>
+      </a>
+      <button type="button" onclick="copyToClipboard()">Copy for Instagram</button>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name') || 'Someone';
+    document.getElementById('recipientHeader').innerText = `Hi ${name}, this message is just for you.`;
+
+    function generateLink(e) {
+      e.preventDefault();
+      const newName = document.getElementById('newName').value;
+      const newUrl = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(newName)}`;
+      document.getElementById('linkOutput').innerHTML = `
+        <strong>Link:</strong> <a href="${newUrl}" target="_blank">${newUrl}</a>
+      `;
+      document.getElementById('shareButtons').style.display = 'block';
+
+      // WhatsApp
+      const whatsappText = `Here's a message for ${newName}: ${newUrl}`;
+      document.getElementById('whatsappShare').href = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
+
+      // Facebook
+      document.getElementById('facebookShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(newUrl)}`;
+    }
+
+    function copyToClipboard() {
+      const newName = document.getElementById('newName').value;
+      const newUrl = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(newName)}`;
+      const text = `Here's a message for ${newName}: ${newUrl}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Link copied! Paste it into your Instagram story or bio.");
+      });
+    }
+  </script>
+</body>
+</html>
